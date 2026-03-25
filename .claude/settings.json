@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@14 aerioview --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-git)",
+      "Bash(mv aerioview/* .)",
+      "Bash(mv aerioview/.* .)",
+      "Bash(rmdir aerioview:*)",
+      "Bash(mv /Users/pete/Desktop/AerioView/aerioview/* /Users/pete/Desktop/AerioView/)",
+      "Bash(mv /Users/pete/Desktop/AerioView/aerioview/.* /Users/pete/Desktop/AerioView/)",
+      "Bash(rmdir /Users/pete/Desktop/AerioView/aerioview)",
+      "Bash(npm install:*)",
+      "Bash(npx shadcn@latest init -d)"
+    ]
+  }
+}
