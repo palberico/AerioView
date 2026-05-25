@@ -65,7 +65,7 @@ export default function Hero() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 text-xs text-amber-site border border-amber-site/30 rounded-full px-3 py-1.5 mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-site inline-block" />
-            FAA Part 107 Certified · Serving Silicon Slopes, Utah
+            FAA Part 107 Certified · Serving Salt Lake Valley, Utah
           </div>
 
           {/* Headline */}
@@ -80,7 +80,7 @@ export default function Hero() {
           {/* Body */}
           <p className="text-base sm:text-lg text-white/65 max-w-xl mb-10 leading-relaxed">
             Professional drone mapping for construction sites and HOA properties across
-            Silicon Slopes. Annotated maps, action items, and PDF reports — in your
+            Salt Lake Valley. Annotated maps, action items, and PDF reports — in your
             client portal the same day we fly.
           </p>
 

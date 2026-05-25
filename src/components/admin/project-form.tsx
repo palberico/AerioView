@@ -14,7 +14,7 @@ export default function ProjectForm({ clientId }: { clientId: string }) {
   const [name, setName]                     = useState('')
   const [siteAddress, setSiteAddress]       = useState('')
   const [siteCity, setSiteCity]             = useState('')
-  const [siteState, setSiteState]           = useState('')
+  const [siteState, setSiteState]           = useState('UT')
   const [siteContact, setSiteContact]       = useState('')
   const [siteContactPhone, setSiteCtxPhone] = useState('')
   const [notes, setNotes]                   = useState('')

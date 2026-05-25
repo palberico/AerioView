@@ -7,7 +7,7 @@ import ContactForm from '@/components/marketing/contact-form'
 export const metadata: Metadata = {
   title: 'AerioView — Drone Mapping for Construction & HOA Properties',
   description:
-    'Professional drone aerial mapping for construction sites and HOA properties across Silicon Slopes, Utah. Same-day annotated maps, action items, and PDF reports delivered to your client portal.',
+    'Professional drone aerial mapping for construction sites and HOA properties across Salt Lake Valley, Utah. Same-day annotated maps, action items, and PDF reports delivered to your client portal.',
 }
 
 // ── Icon helpers (inline SVG avoids barrel-optimizer issues) ──────────────────
@@ -45,7 +45,7 @@ export default function LandingPage() {
               'Licensed & Insured',
               'DJI Mavic 3E',
               'Same-Day Report Delivery',
-              'Silicon Slopes, Utah',
+              'Salt Lake Valley, Utah',
             ].map((item) => (
               <div key={item} className="flex items-center gap-2 text-sm text-gray-500">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-site inline-block shrink-0" />
@@ -280,7 +280,7 @@ export default function LandingPage() {
               </svg>
               <div>
                 <span className="font-medium text-sm block">AerioView</span>
-                <span className="text-white/40 text-xs">Lehi &amp; Draper, Utah</span>
+                <span className="text-white/40 text-xs">Salt Lake Valley, Utah</span>
               </div>
             </div>
 

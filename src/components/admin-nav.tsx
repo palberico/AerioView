@@ -2,13 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { Users, LayoutDashboard, UserPlus, Settings, LogOut } from 'lucide-react'
+import { Users, LayoutDashboard, UserPlus, Settings, LogOut, Inbox } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/lib/supabase/client'
 
 const navItems = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
   { href: '/admin/clients', label: 'Clients', icon: Users, exact: false },
+  { href: '/admin/inquiries', label: 'Inquiries', icon: Inbox, exact: false },
 ]
 
 function Avatar({ email }: { email: string }) {
@@ -20,7 +21,7 @@ function Avatar({ email }: { email: string }) {
   )
 }
 
-export default function AdminNav({ userEmail }: { userEmail: string }) {
+export default function AdminNav({ userEmail, unreadInquiries = 0 }: { userEmail: string; unreadInquiries?: number }) {
   const pathname = usePathname()
   const router = useRouter()
   const isSettings = pathname === '/admin/settings'
@@ -41,6 +42,7 @@ export default function AdminNav({ userEmail }: { userEmail: string }) {
       <nav className="flex-1 px-2 py-4 space-y-1">
         {navItems.map(({ href, label, icon: Icon, exact }) => {
           const active = exact ? pathname === href : pathname.startsWith(href)
+          const showBadge = href === '/admin/inquiries' && unreadInquiries > 0
           return (
             <Link
               key={href}
@@ -53,7 +55,12 @@ export default function AdminNav({ userEmail }: { userEmail: string }) {
               )}
             >
               <Icon className="w-4 h-4" />
-              {label}
+              <span className="flex-1">{label}</span>
+              {showBadge && (
+                <span className="ml-auto inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-500 text-white text-xs font-semibold">
+                  {unreadInquiries > 9 ? '9+' : unreadInquiries}
+                </span>
+              )}
             </Link>
           )
         })}

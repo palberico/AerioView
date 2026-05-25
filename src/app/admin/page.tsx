@@ -1,15 +1,18 @@
 import { createClient } from '@/lib/supabase/server'
+import { createServiceClient } from '@/lib/supabase/service'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Users, Plane, Flag, Plus } from 'lucide-react'
+import { Users, Plane, Flag, Plus, Inbox } from 'lucide-react'
 
 export default async function AdminPage() {
   const supabase = await createClient()
+  const service = createServiceClient()
 
-  const [{ count: clientCount }, { count: flightCount }, { count: openCount }] = await Promise.all([
+  const [{ count: clientCount }, { count: flightCount }, { count: openCount }, { count: inquiryCount }] = await Promise.all([
     supabase.from('clients').select('*', { count: 'exact', head: true }),
     supabase.from('flights').select('*', { count: 'exact', head: true }),
     supabase.from('action_items').select('*', { count: 'exact', head: true }).eq('status', 'open'),
+    service.from('inquiries').select('*', { count: 'exact', head: true }),
   ])
 
   return (
@@ -26,7 +29,7 @@ export default async function AdminPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-4 gap-4 mb-8">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
@@ -57,11 +60,24 @@ export default async function AdminPage() {
             <p className="text-3xl font-bold">{openCount ?? 0}</p>
           </CardContent>
         </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+              <Inbox className="w-4 h-4" /> Inquiries
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold">{inquiryCount ?? 0}</p>
+          </CardContent>
+        </Card>
       </div>
 
       <div className="flex gap-4">
         <Link href="/admin/clients" className="text-sm text-blue-600 hover:underline">
           Manage clients →
+        </Link>
+        <Link href="/admin/inquiries" className="text-sm text-blue-600 hover:underline">
+          View inquiries →
         </Link>
       </div>
     </div>

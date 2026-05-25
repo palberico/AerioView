@@ -43,7 +43,8 @@ export async function middleware(req: NextRequest) {
     req.nextUrl.pathname === '/' ||
     req.nextUrl.pathname.startsWith('/login') ||
     req.nextUrl.pathname.startsWith('/auth/') ||
-    req.nextUrl.pathname.startsWith('/welcome')
+    req.nextUrl.pathname.startsWith('/welcome') ||
+    req.nextUrl.pathname === '/api/contact'
 
   // Unauthenticated users can only access public routes
   if (!user && !isPublicRoute) {

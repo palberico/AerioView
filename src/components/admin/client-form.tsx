@@ -14,19 +14,26 @@ const inputClass =
   'w-full border border-gray-200 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-colors'
 const labelClass = 'block text-xs font-medium text-gray-700 mb-1'
 
-export default function ClientForm() {
+interface InitialValues {
+  company?: string
+  phone?: string
+  contactName?: string
+  contactEmail?: string
+}
+
+export default function ClientForm({ initialValues }: { initialValues?: InitialValues } = {}) {
   const router = useRouter()
 
   // Company
-  const [company, setCompany] = useState('')
-  const [phone, setPhone]     = useState('')
+  const [company, setCompany] = useState(initialValues?.company ?? '')
+  const [phone, setPhone]     = useState(initialValues?.phone ?? '')
   const [address, setAddress] = useState('')
   const [city, setCity]       = useState('')
-  const [state, setState]     = useState('')
+  const [state, setState]     = useState('UT')
 
   // Primary contact
-  const [contactName, setContactName]   = useState('')
-  const [contactEmail, setContactEmail] = useState('')
+  const [contactName, setContactName]   = useState(initialValues?.contactName ?? '')
+  const [contactEmail, setContactEmail] = useState(initialValues?.contactEmail ?? '')
 
   // UI state
   const [loading, setLoading] = useState(false)

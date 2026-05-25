@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
   const website = typeof body.website === 'string' ? body.website.trim() : ''
 
   if (website) {
+    console.log('[contact] honeypot triggered, website value:', JSON.stringify(website))
     return NextResponse.json({ ok: true })
   }
 

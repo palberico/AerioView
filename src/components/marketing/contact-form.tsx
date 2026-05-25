@@ -30,23 +30,41 @@ export default function ContactForm() {
     }
   }
 
+  function formatPhone(e: React.ChangeEvent<HTMLInputElement>) {
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 10)
+    let formatted = digits
+    if (digits.length >= 7) {
+      formatted = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
+    } else if (digits.length >= 4) {
+      formatted = `(${digits.slice(0, 3)}) ${digits.slice(3)}`
+    } else if (digits.length >= 1) {
+      formatted = `(${digits}`
+    }
+    setForm((prev) => ({ ...prev, phone: formatted }))
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     setError('')
 
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    })
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
 
-    const data = await res.json()
+      let data: { error?: string; ok?: boolean } = {}
+      try { data = await res.json() } catch { /* non-JSON response */ }
 
-    if (!res.ok) {
-      setError(data.error ?? 'Something went wrong. Please try again.')
-    } else {
-      setSuccess(true)
+      if (!res.ok) {
+        setError(data.error ?? 'Something went wrong. Please try again.')
+      } else {
+        setSuccess(true)
+      }
+    } catch {
+      setError('Unable to send your message. Please check your connection and try again.')
     }
     setLoading(false)
   }
@@ -116,7 +134,7 @@ export default function ContactForm() {
             type="tel"
             placeholder="(801) 555-0100"
             value={form.phone}
-            onChange={set('phone')}
+            onChange={formatPhone}
             className={inputClass}
           />
         </div>

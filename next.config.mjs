@@ -12,6 +12,9 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ['@react-pdf/renderer'],
     webpackBuildWorker: false,
+    staleTimes: {
+      dynamic: 0,
+    },
   },
 }
 
